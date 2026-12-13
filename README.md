@@ -1,70 +1,24 @@
-# Getting Started with Create React App
+# Rubi Choudhary — Developer Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A warm minimalist, creative developer portfolio built with **Next.js 16 (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Lucide React**, and centralized **CSS Design Tokens**.
 
-## Available Scripts
+## Key Features
 
-In the project directory, you can run:
+- **Centralized Design System** (`src/app/globals.css`): Global color tokens, responsive `clamp()` typography, button system, card variants, spacing, shadows, and full light/dark theme support.
+- **Data-Driven Content** (`src/data/`): Edit personal info, hero stats, skills, experience, projects, education, and navigation from typed TypeScript data modules.
+- **Feature-Based Architecture** (`src/features/`): Cleanly separated sections (`hero`, `about`, `skills`, `experience`, `projects`, `education`, `contact`) backed by reusable UI primitives (`src/components/ui` and `src/components/common`).
+- **Dark Mode & Accessibility**: Persisted light/dark toggle, active section navigation highlighting, semantic HTML headings, and `prefers-reduced-motion` support.
 
-### `npm start`
+## Customizing Content & Assets
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. **Profile Photo**: Place your portrait image in `public/images/profile/` (e.g., `portrait.jpg`) and set `portraitPlaceholder.imageSrc` in `src/data/personal.ts` to `"/images/profile/portrait.jpg"`.
+2. **Resume PDF**: Replace `public/resume/Rubi-Choudhary-Resume.pdf` with your actual resume file.
+3. **Portfolio Content**: Update `src/data/personal.ts`, `src/data/skills.ts`, `src/data/experience.ts`, `src/data/projects.ts`, and `src/data/education.ts`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Development
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm run dev
+npm run typecheck
+npm run build
+```
