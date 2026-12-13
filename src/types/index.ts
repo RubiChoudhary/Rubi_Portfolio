@@ -101,7 +101,6 @@ export interface ProjectItem {
   thumbnail: string;
   thumbnailAlt: string;
   technologies: string[];
-  liveUrl?: string;
   githubUrl?: string;
   repoNote?: string;
   overview: string;
@@ -118,7 +117,6 @@ export interface ClientWorkItem {
   id: string;
   name: string;
   category: string;
-  url: string;
   thumbnail: string;
   thumbnailAlt: string;
   note: string;

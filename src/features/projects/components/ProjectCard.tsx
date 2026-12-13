@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink, Github, Lock } from "lucide-react";
+import { ArrowUpRight, Github, Lock } from "lucide-react";
 import type { ProjectItem } from "@/types";
 import { Card } from "@/components/ui/Card/Card";
 import { Tag } from "@/components/ui/Tag/Tag";
@@ -55,18 +55,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
             <span>Project Details</span>
             <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
           </Link>
-
-          {project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-card__link"
-            >
-              <span>Live Site</span>
-              <ExternalLink size={14} strokeWidth={2} aria-hidden="true" />
-            </a>
-          ) : null}
 
           {project.githubUrl ? (
             <a

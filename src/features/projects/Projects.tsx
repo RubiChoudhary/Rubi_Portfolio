@@ -25,9 +25,9 @@ export function Projects() {
 
       <div className="client-work-block">
         <div className="client-work-header">
-          <h3 className="heading-md">Additional Verified Client Websites</h3>
+          <h3 className="heading-md">Additional Client Websites</h3>
           <p className="body-md">
-            Live business, corporate, recruitment, and hospitality websites associated with my professional web development work.
+            Business, corporate, recruitment, and hospitality websites associated with my professional web development work.
           </p>
         </div>
 

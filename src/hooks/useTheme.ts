@@ -5,33 +5,51 @@ import { THEME_STORAGE_KEY } from "@/lib/constants";
 
 export type ThemeMode = "light" | "dark";
 
+function applyTheme(next: ThemeMode) {
+  const root = document.documentElement;
+  root.setAttribute("data-theme", next);
+  root.style.colorScheme = next;
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch {
+    // Ignore storage access restrictions
+  }
+}
+
 export function useTheme() {
   const [theme, setTheme] = useState<ThemeMode>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const root = document.documentElement;
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY) as ThemeMode | null;
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initialTheme: ThemeMode =
-      stored === "dark" || stored === "light"
-        ? stored
-        : prefersDark
-          ? "dark"
-          : "light";
+    const attr = document.documentElement.getAttribute("data-theme");
+    let initialTheme: ThemeMode = "light";
 
-    root.setAttribute("data-theme", initialTheme);
+    if (attr === "dark" || attr === "light") {
+      initialTheme = attr;
+    } else {
+      const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      initialTheme =
+        stored === "dark" || stored === "light"
+          ? stored
+          : prefersDark
+            ? "dark"
+            : "light";
+    }
+
+    applyTheme(initialTheme);
     setTheme(initialTheme);
     setMounted(true);
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next: ThemeMode = prev === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", next);
-      window.localStorage.setItem(THEME_STORAGE_KEY, next);
-      return next;
-    });
+    const current =
+      document.documentElement.getAttribute("data-theme") === "dark"
+        ? "dark"
+        : "light";
+    const next: ThemeMode = current === "dark" ? "light" : "dark";
+    applyTheme(next);
+    setTheme(next);
   }, []);
 
   return { theme, toggleTheme, mounted };

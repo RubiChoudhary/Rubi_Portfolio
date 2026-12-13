@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
 import type { ClientWorkItem } from "@/types";
 import { Card } from "@/components/ui/Card/Card";
 import { Badge } from "@/components/common/Badge/Badge";
@@ -25,18 +24,6 @@ export function ClientWorkCard({ item }: ClientWorkCardProps) {
       <div className="client-card__body">
         <h3>{item.name}</h3>
         <p className="body-sm">{item.note}</p>
-
-        <div className="client-card__footer">
-          <a
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-card__link"
-          >
-            <span>Visit Live Website</span>
-            <ExternalLink size={14} strokeWidth={2} aria-hidden="true" />
-          </a>
-        </div>
       </div>
     </Card>
   );

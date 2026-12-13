@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Github, Lock } from "lucide-react";
+import { ArrowLeft, Github, Lock } from "lucide-react";
 import { PROJECT_ITEMS } from "@/data/projects";
 import { Container } from "@/components/layout/Container/Container";
 import { Badge } from "@/components/common/Badge/Badge";
@@ -63,18 +63,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
 
           <div className="project-detail__actions">
-            {project.liveUrl ? (
-              <Button
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="primary"
-              >
-                <span>Visit Live Website</span>
-                <ExternalLink size={16} strokeWidth={2} aria-hidden="true" />
-              </Button>
-            ) : null}
-
             {project.githubUrl ? (
               <Button
                 href={project.githubUrl}
@@ -107,22 +95,22 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         <div className="project-detail__grid">
           <Card className="space-y-3">
-            <h2>Problem &amp; Requirement</h2>
+            <h2 className="heading-sm">Problem &amp; Requirement</h2>
             <p className="body-md">{project.problem}</p>
           </Card>
 
           <Card className="space-y-3">
-            <h2>Project Objective</h2>
+            <h2 className="heading-sm">Project Objective</h2>
             <p className="body-md">{project.objective}</p>
           </Card>
 
           <Card className="project-detail__full space-y-3">
-            <h2>My Contribution</h2>
+            <h2 className="heading-sm">My Contribution</h2>
             <p className="body-md">{project.contribution}</p>
           </Card>
 
           <Card className="project-detail__full space-y-4">
-            <h2>Implemented Functionality</h2>
+            <h2 className="heading-sm">Implemented Functionality</h2>
             <ul className="project-detail__list">
               {project.implementedFunctionality.map((item, idx) => (
                 <li key={idx}>{item}</li>
@@ -133,7 +121,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           {project.challengesAndSolutions &&
           project.challengesAndSolutions.length > 0 ? (
             <Card className="project-detail__full space-y-4">
-              <h2>Challenges &amp; Solutions</h2>
+              <h2 className="heading-sm">Challenges &amp; Solutions</h2>
               <div className="space-y-3">
                 {project.challengesAndSolutions.map((entry, idx) => (
                   <div key={idx} className="project-detail__challenge">

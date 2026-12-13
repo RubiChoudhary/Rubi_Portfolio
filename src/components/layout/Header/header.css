@@ -79,7 +79,7 @@
   flex-shrink: 0;
 }
 
-.site-header__menu-btn {
+button.site-header__menu-btn {
   display: none;
 }
 
@@ -96,7 +96,7 @@
     display: none;
   }
 
-  .site-header__menu-btn {
+  button.site-header__menu-btn {
     display: inline-flex;
   }
 
