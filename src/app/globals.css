@@ -181,7 +181,7 @@ body {
   transition:
     background-color var(--transition-base) var(--ease-out),
     color var(--transition-base) var(--ease-out);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img,
